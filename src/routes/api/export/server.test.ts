@@ -54,6 +54,7 @@ describe('GET /api/export', () => {
     ['EXPORT_UID missing', { ...env, EXPORT_UID: undefined }],
     ['FIREBASE_SERVICE_ACCOUNT missing', { ...env, FIREBASE_SERVICE_ACCOUNT: undefined }],
     ['FIREBASE_SERVICE_ACCOUNT not JSON', { ...env, FIREBASE_SERVICE_ACCOUNT: '{nope' }],
+    ['FIREBASE_SERVICE_ACCOUNT lacks key fields', { ...env, FIREBASE_SERVICE_ACCOUNT: '{"apiKey":"x"}' }],
   ])('500 when %s', async (_label, badEnv) => {
     const res = await call({ auth: 'Bearer secret-token', env: badEnv });
     expect(res.status).toBe(500);

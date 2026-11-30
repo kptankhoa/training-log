@@ -23,6 +23,7 @@ export const GET: RequestHandler = async ({ request, platform }) => {
   try {
     if (!EXPORT_TOKEN || !EXPORT_UID || !FIREBASE_SERVICE_ACCOUNT) throw new Error();
     sa = JSON.parse(FIREBASE_SERVICE_ACCOUNT);
+    if (!sa.project_id || !sa.client_email || !sa.private_key) throw new Error();
   } catch {
     return text('Server misconfigured', 500);
   }
