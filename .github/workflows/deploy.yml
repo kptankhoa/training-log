@@ -20,6 +20,9 @@ jobs:
       PUBLIC_FIREBASE_STORAGE_BUCKET: ${{ secrets.PUBLIC_FIREBASE_STORAGE_BUCKET }}
       PUBLIC_FIREBASE_MESSAGING_SENDER_ID: ${{ secrets.PUBLIC_FIREBASE_MESSAGING_SENDER_ID }}
       PUBLIC_FIREBASE_APP_ID: ${{ secrets.PUBLIC_FIREBASE_APP_ID }}
+      # Coach chat; unset hides it
+      PUBLIC_CHAT_URL: ${{ secrets.PUBLIC_CHAT_URL }}
+      PUBLIC_CHAT_UID: ${{ secrets.PUBLIC_CHAT_UID }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

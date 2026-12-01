@@ -12,6 +12,7 @@ function raw(overrides: Partial<RawData> = {}): RawData {
     tasks: [{ id: 'k1', name: 'Stretch', deleted: false }],
     splits: [{ id: 's1', label: 'Push', sortOrder: 0, content: '# Push', color: 'red' }],
     generalRules: 'rules',
+    coachPrompt: 'be brief',
     metrics: [],
     measurements: [],
     ...overrides,

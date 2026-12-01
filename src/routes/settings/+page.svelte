@@ -18,6 +18,8 @@
   import { icons, gruvboxColors, COLOR_ORDER, navColorClasses, navBorderClass, navTextClass } from '$lib/theme';
   import { showError } from '$lib/stores/toast';
   import Spinner from '$lib/components/shared/Spinner.svelte';
+  import CoachPrompt from '$lib/components/settings/CoachPrompt.svelte';
+  import { canChat } from '$lib/chat';
   import SubscriptionPeriods from '$lib/components/settings/SubscriptionPeriods.svelte';
   import type { Exercise, GruvboxColor, ExerciseType } from '$lib/types';
 
@@ -428,6 +430,10 @@
       </div>
     {/if}
   </section>
+
+  {#if canChat(userId)}
+    <CoachPrompt {userId} />
+  {/if}
 
   <section class="flex flex-col gap-3">
     <h2 class="text-gb-light-fg dark:text-gb-fg font-semibold border-b border-gb-light-bg2 dark:border-gb-bg2 pb-2">Appearance</h2>

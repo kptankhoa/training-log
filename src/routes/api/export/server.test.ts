@@ -9,7 +9,7 @@ import { GET } from './+server';
 const SA = { project_id: 'p1', client_email: 'x', private_key: 'k' };
 const env = { EXPORT_TOKEN: 'secret-token', EXPORT_UID: 'u1', FIREBASE_SERVICE_ACCOUNT: JSON.stringify(SA) };
 const emptyRaw = {
-  days: {}, exercises: [], tags: [], tasks: [], splits: [], generalRules: '', metrics: [], measurements: [],
+  days: {}, exercises: [], tags: [], tasks: [], splits: [], generalRules: '', coachPrompt: '', metrics: [], measurements: [],
 };
 
 function call(opts: { auth?: string; env?: Record<string, unknown>; url?: string } = {}) {

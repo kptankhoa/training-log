@@ -70,3 +70,7 @@ curl -H "Authorization: Bearer $TRAINING_LOG_TOKEN" "$TRAINING_LOG_URL"
 ```
 
 Responses: `200` JSON, `401` bad/missing token, `500` server secrets missing, `502` Firestore error. Rotate access by putting a new `EXPORT_TOKEN`.
+
+## Coach chat (`/chat`)
+
+An optional chat about your log, answered by `agent-coach`, a separate server that verifies the Firebase login and serves one uid. Set the GitHub secrets `PUBLIC_CHAT_URL` (its public URL, no trailing slash) and `PUBLIC_CHAT_UID` (the allowed uid, the same as `EXPORT_UID`); without them the chat is hidden. Your own instructions to the coach go in Settings → Coach prompt, which the export returns as `coachPrompt`.

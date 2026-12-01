@@ -131,12 +131,13 @@ describe('fetchRawData', () => {
       exercises: () =>
         new Response(JSON.stringify({ documents: [doc('exercises', 'e1', { name: { stringValue: 'Bench' }, deleted: { booleanValue: false } })] })),
       'meta/generalRules': () => new Response(JSON.stringify(doc('meta', 'generalRules', { content: { stringValue: 'rules' } }))),
+      'meta/coachPrompt': () => new Response(JSON.stringify(doc('meta', 'coachPrompt', { content: { stringValue: 'be brief' } }))),
     });
     const raw = await fetchRawData(await sa(), 'u1', fetchFn as unknown as typeof fetch);
 
     const urls = fetchFn.mock.calls.map(([u]) => new URL(String(u))).filter((u) => u.href !== TOKEN_URL);
     expect(urls.map((u) => u.origin + decodeURIComponent(u.pathname)).sort()).toEqual(
-      ['days', 'exercises', 'measurements', 'meta/generalRules', 'metrics', 'notes', 'tags', 'tasks'].map((p) => `${BASE}/${p}`).sort()
+      ['days', 'exercises', 'measurements', 'meta/coachPrompt', 'meta/generalRules', 'metrics', 'notes', 'tags', 'tasks'].map((p) => `${BASE}/${p}`).sort()
     );
     for (const [u, init] of fetchFn.mock.calls) {
       if (String(u) === TOKEN_URL) continue;
@@ -144,6 +145,7 @@ describe('fetchRawData', () => {
     }
     expect(raw.exercises).toEqual([{ id: 'e1', name: 'Bench', deleted: false }]);
     expect(raw.generalRules).toBe('rules');
+    expect(raw.coachPrompt).toBe('be brief');
     expect(raw.days).toEqual({});
     expect(raw.splits).toEqual([]);
   });

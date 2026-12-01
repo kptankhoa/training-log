@@ -10,6 +10,7 @@ export const NAV_COLORS: Record<string, GruvboxColor> = {
   '/splits': 'purple',
   '/stats': 'aqua',
   '/settings': 'yellow',
+  '/chat': 'red',
 };
 
 export function navColor(path: string): GruvboxColor {

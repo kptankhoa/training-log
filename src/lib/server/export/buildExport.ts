@@ -18,6 +18,7 @@ export interface RawData {
   tasks: DailyTask[];
   splits: Split[];
   generalRules: string;
+  coachPrompt: string;
   metrics: BodyMeasurement[]; // Firestore 'metrics'
   measurements: BodyMeasurementEntry[]; // Firestore 'measurements'
 }
@@ -25,6 +26,7 @@ export interface RawData {
 export interface AgentExport {
   exportedAt: string;
   generalRules: string;
+  coachPrompt: string;
   splits: { label: string; color: string; content: string }[];
   exercises: { name: string; type: ExerciseType; singleArm: boolean; splits: string[] }[];
   tags: { name: string; color: string; subscriptionPeriods: SubscriptionPeriod[] }[];
@@ -58,6 +60,7 @@ export function buildExport(raw: RawData, now: Date): AgentExport {
   return {
     exportedAt: now.toISOString(),
     generalRules: raw.generalRules,
+    coachPrompt: raw.coachPrompt,
     splits: [...raw.splits]
       .sort((a, b) => a.sortOrder - b.sortOrder)
       .map(({ label, color, content }) => ({ label, color, content })),

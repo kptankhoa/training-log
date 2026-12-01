@@ -96,17 +96,17 @@ export async function fetchRawData(sa: ServiceAccount, uid: string, fetchFn: typ
     return docs;
   }
 
-  async function generalRules(): Promise<string> {
-    const res = await get(`${base}/meta/generalRules`);
+  async function metaContent(id: string): Promise<string> {
+    const res = await get(`${base}/meta/${id}`);
     if (res.status === 404) return '';
-    if (!res.ok) throw new Error(`get generalRules failed: ${res.status}`);
+    if (!res.ok) throw new Error(`get ${id} failed: ${res.status}`);
     return String(decodeFields(((await res.json()) as FirestoreDoc).fields).content ?? '');
   }
 
   const withIds = (docs: FirestoreDoc[]) => docs.map((d) => ({ id: docId(d), ...decodeFields(d.fields) }));
 
   // 'notes' is the splits collection (deferred rename, see stores/splits.ts).
-  const [days, exercises, tags, tasks, splits, metrics, measurements, rules] = await Promise.all([
+  const [days, exercises, tags, tasks, splits, metrics, measurements, rules, coachPrompt] = await Promise.all([
     list('days'),
     list('exercises'),
     list('tags'),
@@ -114,7 +114,8 @@ export async function fetchRawData(sa: ServiceAccount, uid: string, fetchFn: typ
     list('notes'),
     list('metrics'),
     list('measurements'),
-    generalRules(),
+    metaContent('generalRules'),
+    metaContent('coachPrompt'),
   ]);
 
   return {
@@ -126,5 +127,6 @@ export async function fetchRawData(sa: ServiceAccount, uid: string, fetchFn: typ
     metrics: withIds(metrics),
     measurements: withIds(measurements),
     generalRules: rules,
+    coachPrompt,
   } as unknown as RawData; // trust boundary: shapes are what this app's own stores write
 }

@@ -8,7 +8,8 @@
   import { computeStreaks } from '$lib/domain';
   import DayDetail from '$lib/components/day-detail/DayDetail.svelte';
   import Spinner from '$lib/components/shared/Spinner.svelte';
-  import { navColorClasses } from '$lib/theme';
+  import { icons, navColorClasses } from '$lib/theme';
+  import { canChat } from '$lib/chat';
 
   const today = new Date();
   const todayKey = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
@@ -27,6 +28,12 @@
     <p class="text-gb-light-fg3 dark:text-gb-fg3 text-xs uppercase tracking-wider">Today</p>
     <h1 class="text-xl font-bold {navColorClasses('/')}">{heading}</h1>
   </div>
+
+  {#if canChat(userId)}
+    <a href="/chat" class="md:hidden self-start flex items-center gap-2 px-3 py-2 text-sm bg-gb-light-bg2 dark:bg-gb-bg2 {navColorClasses('/chat')}">
+      {@html icons.chat} Ask coach
+    </a>
+  {/if}
 
   {#if $tagsLoading || $daysLoading}
     <Spinner />

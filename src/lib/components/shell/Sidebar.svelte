@@ -1,6 +1,7 @@
 <script lang="ts">
   import { page } from '$app/stores';
-  import { signOut } from '$lib/stores/auth';
+  import { signOut, user } from '$lib/stores/auth';
+  import { canChat } from '$lib/chat';
   import { icons, navColorClasses } from '$lib/theme';
   import { heading } from '$lib/decorators/heading';
   import { showError } from '$lib/stores/toast';
@@ -18,6 +19,8 @@
     { href: '/settings', label: 'Settings', icon: icons.settings },
   ];
 
+  // Desktop only: the mobile bar is full, so there the chat opens from Today.
+  $: desktopNav = canChat($user?.uid) ? [...nav, { href: '/chat', label: 'Coach', icon: icons.chat }] : nav;
   $: path = $page.url.pathname;
 </script>
 
@@ -27,7 +30,7 @@
     <span class="shrink-0 text-gb-light-green dark:text-gb-green dark:[filter:drop-shadow(0_0_6px_rgba(184,187,38,0.8))]">{@html icons.dumbbell}</span>
     <pre class="text-gb-light-green dark:text-gb-green glow-green font-mono text-[11px] leading-[1.15] whitespace-pre" aria-label="Training Log">{heading}</pre>
   </div>
-  {#each nav as item}
+  {#each desktopNav as item}
     <a
       href={item.href}
       class="flex items-center gap-3 px-3 py-2 rounded-md text-sm transition-colors

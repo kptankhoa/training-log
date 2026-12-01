@@ -117,3 +117,16 @@ export interface BodyMeasurementEntry {
   calfL?: number;
   calfR?: number;
 }
+
+export interface ChatMessage {
+  role: 'user' | 'assistant';
+  content: string;
+  at: string; // ISO timestamp
+}
+
+export interface Chat {
+  id: string;
+  title: string;
+  updatedAt: string; // ISO timestamp of the last message
+  messages: ChatMessage[];
+}

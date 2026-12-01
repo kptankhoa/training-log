@@ -2,8 +2,8 @@ import { describe, it, expect } from 'vitest';
 import { NAV_COLORS, navColorClasses, navBorderClass, navTextClass, navBgClass } from './navColors';
 
 describe('NAV_COLORS', () => {
-  it('assigns a distinct color to each of the 6 nav routes', () => {
-    const routes = ['/', '/calendar', '/train', '/splits', '/stats', '/settings'];
+  it('assigns a distinct color to each of the 7 nav routes', () => {
+    const routes = ['/', '/calendar', '/train', '/splits', '/stats', '/settings', '/chat'];
     const colors = routes.map((r) => NAV_COLORS[r]);
     expect(new Set(colors).size).toBe(routes.length);
   });
