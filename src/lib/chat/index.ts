@@ -6,6 +6,19 @@ export function canChat(uid: string | undefined): boolean {
   return !!uid && !!PUBLIC_CHAT_URL && uid === PUBLIC_CHAT_UID;
 }
 
+// The server's own errors are plain text; anything else is the tunnel's HTML error page.
+async function errorOf(res: Response): Promise<Error> {
+  const isText = res.headers.get('Content-Type')?.startsWith('text/plain');
+  return new Error(isText ? await res.text() : 'The coach is offline.');
+}
+
+// When the coach's copy of the log was exported, or null if it has none. POST makes it fetch a new copy first.
+export async function coachLog(method: 'GET' | 'POST', idToken: string, fetchFn: typeof fetch = fetch): Promise<string | null> {
+  const res = await fetchFn(`${PUBLIC_CHAT_URL}/log`, { method, headers: { Authorization: `Bearer ${idToken}` } });
+  if (!res.ok) throw await errorOf(res);
+  return ((await res.json()) as { exportedAt: string | null }).exportedAt;
+}
+
 // Streams one reply. Resolves with the whole text only if the server said it was complete.
 export async function streamReply(
   messages: Pick<ChatMessage, 'role' | 'content'>[],
@@ -18,11 +31,7 @@ export async function streamReply(
     headers: { Authorization: `Bearer ${idToken}`, 'Content-Type': 'application/json' },
     body: JSON.stringify({ messages: messages.map(({ role, content }) => ({ role, content })) }),
   });
-  // The server's own errors are plain text; anything else is the tunnel's HTML error page.
-  if (!res.ok || !res.body) {
-    const isText = res.headers.get('Content-Type')?.startsWith('text/plain');
-    throw new Error(isText ? await res.text() : 'The coach is offline.');
-  }
+  if (!res.ok || !res.body) throw await errorOf(res);
 
   const reader = res.body.pipeThrough(new TextDecoderStream()).getReader();
   let buffer = '';

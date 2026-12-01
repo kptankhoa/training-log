@@ -3,7 +3,7 @@ import { describe, it, expect, vi } from 'vitest';
 
 vi.mock('$env/static/public', () => ({ PUBLIC_CHAT_UID: 'me', PUBLIC_CHAT_URL: 'https://coach.test' }));
 
-import { canChat, streamReply } from './index';
+import { canChat, coachLog, streamReply } from './index';
 
 const messages = [{ role: 'user' as const, content: 'hi', at: '2026-12-01T00:00:00Z' }];
 
@@ -25,6 +25,21 @@ describe('canChat', () => {
     expect(canChat('someone')).toBe(false);
     expect(canChat('')).toBe(false);
     expect(canChat(undefined)).toBe(false);
+  });
+});
+
+describe('coachLog', () => {
+  it('asks for the time of the last fetch, or a new fetch', async () => {
+    for (const method of ['GET', 'POST'] as const) {
+      const fetchFn = replying(['{"exportedAt":"2026-12-01T00:00:00.000Z"}']);
+      expect(await coachLog(method, 'tok', fetchFn as typeof fetch)).toBe('2026-12-01T00:00:00.000Z');
+      expect(fetchFn).toHaveBeenCalledWith('https://coach.test/log', { method, headers: { Authorization: 'Bearer tok' } });
+    }
+  });
+
+  it('rejects with the server message', async () => {
+    const fetchFn = replying(['The training log answered 500.'], { status: 500, headers: { 'Content-Type': 'text/plain' } });
+    await expect(coachLog('POST', 'tok', fetchFn as typeof fetch)).rejects.toThrow('answered 500');
   });
 });
 

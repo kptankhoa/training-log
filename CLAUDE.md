@@ -61,7 +61,7 @@ Firestore writes are fire-and-forget from the UI's perspective (offline persiste
 
 ### Coach chat
 
-`/chat` talks to `agent-coach`, a server outside this repo reached at `PUBLIC_CHAT_URL`; it verifies the Firebase ID token and enforces the allowed uid itself. `canChat(uid)` (`src/lib/chat/`) only hides the UI. Chats are saved by the browser in `users/{uid}/chats` (`stores/chats.ts`, one doc per chat with its messages), and a streaming reply lives in that store so leaving the page doesn't lose it. The personal prompt is `meta/coachPrompt`, edited in Settings and included in the export; keep personal details out of this public repo. Replies are model output: render them with `renderReply`, never plain `marked`.
+`/chat` talks to `agent-coach`, a server outside this repo reached at `PUBLIC_CHAT_URL`; it verifies the Firebase ID token and enforces the allowed uid itself. `canChat(uid)` (`src/lib/chat/`) only hides the UI. Chats are saved by the browser in `users/{uid}/chats` (`stores/chats.ts`, one doc per chat with its messages), and a streaming reply lives in that store so leaving the page doesn't lose it. The personal prompt is `meta/coachPrompt`, edited in Settings and included in the export; keep personal details out of this public repo. The coach answers from its own saved copy of the export, which it refetches only when the page's Fetch log button calls `POST /log` (so a changed coach prompt also needs a fetch). Replies are model output: render them with `renderReply`, never plain `marked`.
 
 ### Exercise types
 
